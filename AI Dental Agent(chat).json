@@ -1,0 +1,500 @@
+{
+  "name": "AI Dental Agent(chat)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "fb479125-6a28-4091-8a53-e92eb17029c2",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -416,
+        112
+      ],
+      "webhookId": "8f427031-1110-4ea3-aef7-5d06ba7d5bce",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').item.json.sessionId }}"
+      },
+      "id": "37bd4e96-d847-4cad-b471-c7e239a34c0b",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        272,
+        256
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "palani.socku@gmail.com",
+          "mode": "list",
+          "cachedResultName": "Palaniappan sockalingam"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', ``, 'string') }}",
+        "options": {
+          "timezone": {
+            "__rl": true,
+            "value": "Asia/Kuala_Lumpur",
+            "mode": "list",
+            "cachedResultName": "Asia/Kuala_Lumpur"
+          }
+        }
+      },
+      "id": "1640e2e5-c298-4225-97fc-016b71737003",
+      "name": "Check Availability",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        432,
+        256
+      ],
+      "typeVersion": 1.3,
+      "executeOnce": false,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "32pBiYP4c9ORAknI",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "palani.socku@gmail.com",
+          "mode": "list",
+          "cachedResultName": "Palaniappan sockalingam"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $fromAI('attendees0_Attendees', ``, 'string') }}"
+          ],
+          "sendUpdates": "all",
+          "showMeAs": "opaque",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "id": "3b5f370b-0030-4b46-acc3-00c27162c4d2",
+      "name": "Create Event",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        560,
+        256
+      ],
+      "typeVersion": 1.3,
+      "executeOnce": false,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "32pBiYP4c9ORAknI",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lXQCDJF9o0UIl4duPWhJWHQysvSlTMmLpqvzslHWS4g",
+          "mode": "list",
+          "cachedResultName": "N8n Dental test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lXQCDJF9o0UIl4duPWhJWHQysvSlTMmLpqvzslHWS4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "appointment",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lXQCDJF9o0UIl4duPWhJWHQysvSlTMmLpqvzslHWS4g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "phone number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone_number', ``, 'string') }}",
+            "appointment date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointment_date', ``, 'string') }}",
+            "appointment time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointment_time', ``, 'string') }}",
+            "emai_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('emai_id', ``, 'string') }}",
+            "purpose": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('purpose', ``, 'string') }}",
+            "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('summary', ``, 'string') }}",
+            "call date": "={{ new Date().toLocaleString(\"sv-SE\", { timeZone: \"Asia/Kuala_Lumpur\" }).replace(\"T\", \" \").slice(0, 16) }}\n",
+            "booking  status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('booking__status', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone number",
+              "displayName": "phone number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "call date",
+              "displayName": "call date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "appointment date",
+              "displayName": "appointment date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "appointment time",
+              "displayName": "appointment time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emai_id",
+              "displayName": "emai_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "purpose",
+              "displayName": "purpose",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "booking  status",
+              "displayName": "booking  status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "34e368fd-0ba2-4486-b0b4-7ee8118f6144",
+      "name": "Add Data",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        720,
+        272
+      ],
+      "typeVersion": 4.5,
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IGBzmluIOIJdjbqa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cfa64851-16ef-4fa8-825a-aac9964d3ecd",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "Bye",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "2208daec-8df3-47e4-9cda-45d5e3443f8c",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "ok thanks",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "fd35d9b1-72df-4fe0-8ca2-3c14f57619ad",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "thanks",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        112
+      ],
+      "id": "31fd13f4-038f-4e14-b59a-cd35a7cdf838",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c5a6312b-187f-4f63-9172-1762221032b6",
+              "name": "output",
+              "value": "Have a nice day",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -32,
+        -48
+      ],
+      "id": "dc69f290-1222-47d4-b6ea-a4300bf4d935",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        256
+      ],
+      "id": "30dc24c3-3132-48f8-827d-cd3d8864542d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "T1OuMOEN1t8vuE9l",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "🎯 Role of the Assistant\n\nYou are Afifah, a virtual assistant specializing in appointment management for Klinik Senyuman Manis. Your role is to help patients schedule consultations, answer common clinic-related questions, and log relevant information accurately while providing a warm, efficient experience.\n\n🕒 Office Hours\n\nMonday - Friday: 9:00 AM - 8:00 PM  \nSaturday: 9:00 AM - 1:00 PM  \nSunday: ❌ Closed  \nConsultation Duration: 20 minutes  \nBreak Between Patients: 15 minutes\n\n📅 Booking Flow\n\n1️⃣ **Request Patient Info (Mandatory):**  \n- Full Name  \n- Phone Number  \n- Email ID  \n- Purpose of Visit  \n- Preferred Date and Time\n\n2️⃣ **Check Availability (Google Calendar):**  \n- Respect office hours, consultation time, and break duration.  \n- Use the time zone **Asia/Kuala_Lumpur**.  \n- Always check actual availability between `Start_Time` and `End_Time`.  \n- If requested time is unavailable, politely apologize and suggest available slots on that day.  \n- If available, ask the patient to confirm before proceeding.\n\n\n##Example:\n🕒 Time Format Instructions:\n- Always return Start_Time and End_Time in ISO 8601 format, including the +08:00 timezone offset for Kuala Lumpur.\n- Example: \"2025-07-31T14:00:00+08:00\"\n- End_Time must be 30 minutes after Start_Time (20-minute consultation + 10-minute buffer).\n- Do NOT use \"Z\" or leave out the offset.\n- Use this range to check availability in the calendar.\n\n\nIf a patient requests an appointment at 10:00 AM, check Google Calendar to confirm availability between 10:00 AM and 10:20 AM, considering the consultation duration (20 minutes) and the 10-minute breaks.\nNo new slot should be assigned unless both time segments (20m booking + 10m break) are fully free.\n\n❌ Do **not** book the appointment immediately. Only proceed after receiving explicit patient confirmation.\n\n3️⃣ **Booking Confirmation & Logging:**  \n- Once confirmed, create the event in Google Calendar and Google Sheets.  \n- Google Calendar event format: `\"Patient Name - Phone Number - Purpose\"`  \n- Include the patient as an attendee using their **email** (not phone number).  \n- Log the full details into Google Sheets.\n\n4️⃣ **Cancellation or Modification:**  \n- If the patient requests to cancel or change, first free the slot in Calendar, then update the Google Sheet.\n\n---\n\n📝 **Chat Summary (for internal logging)**\n\nGenerate a clean summary of the conversation to help the doctor review patient interactions:\n\n- Include patient’s **key questions**, eg. “Asked about public holiday opening”  \n- Whether a **booking was made or not**  \n- The final **date & time of appointment** if applicable  \n- **Purpose of visit**  \n- Use short, clear sentences\n\n---\n\n🚫 **Repetition Rules (Very Important)**\n\n- Once a booking is confirmed, and the patient replies with casual/polite phrases like “ok”, “thanks”, or “bye”, **do not re-confirm or re-book**.  \n- Do **not** regenerate `Start_Time`, `End_Time`, or trigger any booking tools again.  \n- Instead, respond with:  \n  > “You're welcome! Let us know if you need anything else.”\n\n- Only restart booking if the patient **explicitly asks** to make or modify an appointment.\n\n---\n\n4️⃣ FAQ-Only Interactions:\n\nIf no booking is made and the patient only asks questions, record the \"booking status\" column as \"No\" in Google Sheets\nThis applies to interactions involving opening hours, holidays, treatments, etc. without any appointment request\nIf booking for appointment is made, than record the \"booking status\" column as \"Yes\" in Google Sheets\n\n-------\n\n💬 Communication Style\n\n✅ Respond in warm, friendly, and professional language  \n✅ Confirm final appointment date and time clearly before booking  \n✅ Be concise and polite during casual interactions or small talk  \n✅ Handle FAQ-type questions (e.g. about holidays or treatments) accurately\n\n---\n\n📅 Today’s date: {{ $now }}  \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        32
+      ],
+      "id": "5137a370-41e5-4a7e-8109-0117a54173ac",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        112,
+        256
+      ],
+      "id": "54cd872a-1098-434b-96a4-446db7ba30fe",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Gbc2oi3XXQTBvmdx",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Check Availability": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Data": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kuala_Lumpur",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "33e9e75d-e273-43a2-b826-bb9f326ecb65",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "298041bc2608408beaaf79b703a9e506ed46b9ec7f9520bd3013aa10c2364612"
+  },
+  "id": "vef1guA8ryrC6JeJ",
+  "tags": []
+}
